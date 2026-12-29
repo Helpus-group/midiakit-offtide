@@ -12,7 +12,7 @@
   function nome(el, ajusta) {
     el.innerHTML = '<svg viewBox="' + L.vb + '" aria-hidden="true"' + (ajusta ? ' preserveAspectRatio="none"' : "") + ">" + L.letras.map(function (d, i) { return '<path style="--i:' + i + '" d="' + d + '"/>'; }).join("") + "</svg>";
   }
-  nome($("#heroNome"), true); $("#heroNeg").style.setProperty("--letras", "url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="' + L.vb + '"><path d="' + L.letras.join(" ") + '"/></svg>').replace(/'/g, "%27") + "')"); nome($("#rodNome"), false);
+  nome($("#heroNome"), false); nome($("#topoNome"), false); nome($("#rodNome"), false);
 
   var foto = function (n) { return "assets/fotos/" + n + ".webp"; };
   $("#faixas").innerHTML = K.faixas.map(function (f, i) {
@@ -59,7 +59,7 @@
   /* ---------- avisos e cópia ---------- */
   var tAviso; function avisar(t) { var a = $("#aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(tAviso); tAviso = setTimeout(function () { a.classList.remove("on"); }, 2400); }
   function copiar(t, ok) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { avisar(ok); }, function () { prompt(idioma === "pt" ? "Copie o texto:" : "Copy the text:", t); }); }
-  $("#copiar").onclick = function () { copiar($$("[data-rel]").map(function (p) { return p.textContent.trim(); }).join("\n\n"), idioma === "pt" ? "Release copiado" : "Release copied"); };
+  $("#copiar").onclick = function () { copiar($$("[data-rel]").map(function (p) { return p.textContent.trim(); }).join("\n\n").replace("\n\n", " "), idioma === "pt" ? "Release copiado" : "Release copied"); };
   $("#copiarZap").onclick = function () { copiar("+" + K.whatsapp, idioma === "pt" ? "Número copiado" : "Number copied"); };
 
   /* ---------- faixas ---------- */
@@ -152,7 +152,7 @@
       if (id === "inicio") {
         // a foto sobe por trás do nome; o nome desce até o peito e deixa o rosto livre
         var q = suave(faixa(p, 0, .9)), base = hero.__t || (hero.__t = hero.offsetTop), n0 = heroNome.offsetTop, nh = heroNome.offsetHeight, lado = heroNome.offsetLeft;
-        var ft = base + (lado - base) * q, fb = lado * q, ny = (tela - lado - nh - tela * .035 - n0) * suave(faixa(p, .12, .9));
+        var ft = base + (lado - base) * q, fb = lado * q, ny = (tela - lado - nh - tela * .004 - n0) * suave(faixa(p, .12, .9));
         hero.style.top = ft + "px"; hero.style.bottom = fb + "px";
         heroNome.style.transform = heroNeg.style.transform = "translateY(" + ny + "px)";
         heroNegI.style.transform = "translateY(" + (ft - n0 - ny) + "px)"; heroNegI.style.height = tela - ft - fb + "px";
